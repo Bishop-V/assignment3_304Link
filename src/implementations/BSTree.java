@@ -30,5 +30,95 @@ import utilities.*;
  */
 public class BSTree implements BSTreeADT, Serializable
 {
+
+	@Override
+	public BSTreeNode getRoot() throws NullPointerException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getHeight() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int size() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public boolean isEmpty() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public void clear() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public boolean contains(String entry) throws NullPointerException {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public BSTreeNode search(String entry) throws NullPointerException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean add(String newEntry) throws NullPointerException {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public BSTreeNode findMin() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public BSTreeNode findMax() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public BSTreeNode removeMin() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public BSTreeNode removeMax() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Iterator inorderIterator() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Iterator preorderIterator() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Iterator postorderIterator() {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

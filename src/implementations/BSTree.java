@@ -57,16 +57,16 @@ public class BSTree implements BSTreeADT, Serializable
 	}
 	
 	
-	/*
+	/**
 	 * Recursive helper function. Returns the height of the tree by
 	 * accepting the root node and then continually checking every 
 	 * branching node to return the furthest depth.
 	 * 
-	 * @param node the node to start from, may be null.
+	 * @param node the node to start from, may be {@code null}.
 	 * @return the number of nodes on the furthest depth from {@code node} to a leaf. 
-	 * 0 if {@code node} is {@code null}
-	 * 
+	 * 0 if {@code node} is {@code null}.
 	 */
+	
 	private int getHeight( BSTreeNode node ) {
 		if (node == null) {
 			return 0;

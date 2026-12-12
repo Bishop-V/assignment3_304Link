@@ -31,22 +31,56 @@ import utilities.*;
 public class BSTree implements BSTreeADT, Serializable
 {
 
+	private static final long serialVersionUID = 1L;
+	private BSTreeNode root;
+	private int size;
+	
+	public BSTree()
+    {
+        this.root = null;
+        this.size = 0;
+    }
+
 	@Override
 	public BSTreeNode getRoot() throws NullPointerException {
-		// TODO Auto-generated method stub
-		return null;
+		
+		if (root == null) {
+			throw new NullPointerException("The tree is empty, no root exists.");
+		}
+		
+		return root;
 	}
 
 	@Override
 	public int getHeight() {
-		// TODO Auto-generated method stub
-		return 0;
+		return getHeight( root );
+	}
+	
+	
+	/*
+	 * Recursive helper function. Returns the height of the tree by
+	 * accepting the root node and then continually checking every 
+	 * branching node to return the furthest depth.
+	 * 
+	 * @param node the node to start from, may be null.
+	 * @return the number of nodes on the furthest depth from {@code node} to a leaf. 
+	 * 0 if {@code node} is {@code null}
+	 * 
+	 */
+	private int getHeight( BSTreeNode node ) {
+		if (node == null) {
+			return 0;
+		}
+		else
+		{
+			return 1 + Math.max(getHeight(node.getLeft()), getHeight(node.getRight()));
+		}
 	}
 
 	@Override
 	public int size() {
 		// TODO Auto-generated method stub
-		return 0;
+		return size;
 	}
 
 	@Override

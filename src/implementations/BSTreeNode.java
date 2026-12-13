@@ -5,19 +5,20 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 
 /**
- * A single node in a Binary Search Tree (BST), used as the building block
- * for BST implementations in CPRG 304 at SAIT.
+ * A single node in a Binary Search Tree (BST), used as the building block for
+ * BST implementations in CPRG 304 at SAIT.
  * <p>
  * Each node stores a {@link String} element and maintains references to its
  * left and right child nodes. The left child holds a value that is
- * lexicographically less than this node's element, and the right child holds
- * a value that is lexicographically greater, consistent with BST ordering
- * via {@link String#compareTo(String)}.
+ * lexicographically less than this node's element, and the right child holds a
+ * value that is lexicographically greater, consistent with BST ordering via
+ * {@link String#compareTo(String)}.
  * </p>
  *
- * <p><strong>Design Note – String-Specific Implementation:</strong><br>
- * This class is intentionally designed to store {@link String} elements only.
- * A fully reusable, type-safe design would use Java generics (e.g.,
+ * <p>
+ * <strong>Design Note – String-Specific Implementation:</strong><br>
+ * This class is intentionally designed to store {@link String} elements only. A
+ * fully reusable, type-safe design would use Java generics (e.g.,
  * {@code BSTreeNode<E extends Comparable<? super E>>}), allowing any
  * {@link Comparable} type to be stored in the node. Generic programming is
  * outside the scope of CPRG 304 and has therefore been omitted. All element
@@ -25,28 +26,26 @@ import java.util.LinkedHashMap;
  * this class and its usages.
  * </p>
  */
-public class BSTreeNode implements Serializable
-{
+public class BSTreeNode implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private String element;
 	private BSTreeNode left, right;
-	
+
 	private LinkedHashMap<String, ArrayList<Integer>> fileOccurrences;
-	
+
 	/**
 	 * Constructor for a new leaf node. Starts with no children.
 	 * 
 	 * @param element, the {@link String} to hold in this node.
 	 */
-	public BSTreeNode(String element) 
-	{
+	public BSTreeNode(String element) {
 		this.element = element;
 		this.left = null;
 		this.right = null;
 		this.fileOccurrences = new LinkedHashMap<>();
-		
+
 	}
 
 	public String getElement() {
@@ -72,9 +71,7 @@ public class BSTreeNode implements Serializable
 	public void setRight(BSTreeNode right) {
 		this.right = right;
 	}
-	
-	//leaving off fileOccurrences logic for another team member to complete
-	
-	
-   
+
+	// leaving off fileOccurrences logic for another team member to complete
+
 }

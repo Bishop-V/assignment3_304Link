@@ -106,15 +106,15 @@ public class BSTree implements BSTreeADT, Serializable {
 	/**
 	 * Recursive helper function. Returns the {@code node} with the given entry by
 	 * accepting the root node. It then compares the entry at every node to decide
-	 * whether to continue to search the left side or right side, until the entry is found or
-	 * there are no more nodes left to check.
+	 * whether to continue to search the left side or right side, until the entry is
+	 * found or there are no more nodes left to check.
 	 *
-	 * @param node the node to start from, may be {@code null}.
+	 * @param node  the node to start from, may be {@code null}.
 	 * @param entry the element to search for.
-	 * @return the node holding {@code entry}. {@code null} if {@code entry} is not 
-	 * found in the tree.
+	 * @return the node holding {@code entry}. {@code null} if {@code entry} is not
+	 *         found in the tree.
 	 */
-	
+
 	private BSTreeNode search(BSTreeNode node, String entry) {
 		if (node == null) {
 			return null;
@@ -135,55 +135,138 @@ public class BSTree implements BSTreeADT, Serializable {
 
 	@Override
 	public boolean add(String newEntry) throws NullPointerException {
-		if( newEntry == null )
-        {
-            throw new NullPointerException( "Entry cannot be null." );
-        }
-		
-		//Initialize as tree root if empty.
-		if( root == null )
-        {
-            root = new BSTreeNode( newEntry );
-            size++;
-            return true;
-        }
-		
-        return add( root, newEntry );
+		if (newEntry == null) {
+			throw new NullPointerException("Entry cannot be null.");
+		}
+
+		// Initialize as tree root if empty.
+		if (root == null) {
+			root = new BSTreeNode(newEntry);
+			size++;
+			return true;
+		}
+
+		return add(root, newEntry);
 	}
-	
-	
+
 	/**
-	 * 
-	 * @param node
-	 * @param newEntry
-	 * @return
+	 * Recursive helper function. Takes the node root and a new entry. Compares the
+	 * given entry at every node to decide whether to continue searching down the
+	 * left or right side. When an empty spot is found, the entry is added there.
+	 *
+	 * @param node     the node to start from, cannot be {@code null}.
+	 * @param newEntry the element to add.
+	 * @return {@code true} if the entry was added. {@code false} if the entry is
+	 *         already within the tree.
 	 */
-	private boolean add( BSTreeNode node, String newEntry ) {
-		return true;
+	private boolean add(BSTreeNode node, String newEntry) {
+		int compare = newEntry.compareTo(node.getElement());
+
+		if (compare < 0) {
+
+			if (node.getLeft() == null) {
+				node.setLeft(new BSTreeNode(newEntry));
+				size++;
+				return true;
+			}
+
+			return add(node.getLeft(), newEntry);
+
+		} else if (compare > 0) {
+
+			if (node.getRight() == null) {
+				node.setRight(new BSTreeNode(newEntry));
+				size++;
+				return true;
+			}
+
+			return add(node.getRight(), newEntry);
+		}
+
+		return false; // Duplicate
 	}
 
 	@Override
 	public BSTreeNode findMin() {
-		// TODO Auto-generated method stub
-		return null;
+
+		if (root == null) {
+			return null;
+		}
+
+		BSTreeNode currentNode = root;
+
+		while (currentNode.getLeft() != null) {
+			currentNode = currentNode.getLeft();
+		}
+
+		return currentNode;
 	}
 
 	@Override
 	public BSTreeNode findMax() {
-		// TODO Auto-generated method stub
-		return null;
+		if (root == null) {
+			return null;
+		}
+
+		BSTreeNode currentNode = root;
+
+		while (currentNode.getRight() != null) {
+			currentNode = currentNode.getRight();
+		}
+
+		return currentNode;
 	}
 
 	@Override
 	public BSTreeNode removeMin() {
-		// TODO Auto-generated method stub
-		return null;
+		if (root == null) {
+			return null;
+		}
+
+		BSTreeNode parent = null;
+		BSTreeNode current = root;
+
+		while (current.getLeft() != null) {
+			parent = current;
+			current = current.getLeft();
+		}
+
+		if (parent == null) // In case root is minimum
+		{
+			root = current.getRight();
+		} else // remove minimum, move right subtree to left.
+		{
+			parent.setLeft(current.getRight());
+		}
+
+		size--;
+		return current;
 	}
 
 	@Override
 	public BSTreeNode removeMax() {
-		// TODO Auto-generated method stub
-		return null;
+		if (root == null) {
+			return null;
+		}
+
+		BSTreeNode parent = null;
+		BSTreeNode current = root;
+
+		while (current.getRight() != null) {
+			parent = current;
+			current = current.getRight();
+		}
+
+		if (parent == null) // In case root is maximum
+		{
+			root = current.getLeft();
+		} else // remove maximum, move left subtree to right.
+		{
+			parent.setRight(current.getLeft());
+		}
+
+		size--;
+		return current;
 	}
 
 	@Override

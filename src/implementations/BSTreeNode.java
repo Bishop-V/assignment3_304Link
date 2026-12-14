@@ -72,6 +72,76 @@ public class BSTreeNode implements Serializable {
 		this.right = right;
 	}
 
-	// leaving off fileOccurrences logic for another team member to complete
+	/**
+	 * Records one time this error code appears in a log file.
+	 *
+	 * @param fileName the log file name
+	 * @param lineNumber the line number in that file, starting at 1
+	 * @throws NullPointerException if {@code fileName} is {@code null}
+	 */
+	public void addOccurrence(String fileName, int lineNumber) {
+		if (fileName == null) {
+			throw new NullPointerException("File name cannot be null.");
+		}
+		/** This file name has no record yet, so get returns null. */
+		ArrayList<Integer> lines = fileOccurrences.get(fileName);
+		if (lines == null) { 
+			lines = new ArrayList<Integer>();
+			fileOccurrences.put(fileName, lines);
+		}
+		lines.add(lineNumber);
+	}
+
+	/**
+	 * Returns the log file names in the order they were first recorded.
+	 *
+	 * @return a new array of file names; empty when this code has not occurred
+	 */
+	public String[] getFileNames() {
+		String[] names = new String[fileOccurrences.size()];
+		int index = 0;
+		for (String fileName : fileOccurrences.keySet()) {
+			names[index] = fileName;
+			index++;
+		}
+		return names;
+	}
+
+	/**
+	 * Returns the line numbers for one log file, in the order they were recorded.
+	 *
+	 * @param fileName the log file name
+	 * @return a new array of line numbers; empty when this file has no record
+	 * @throws NullPointerException if {@code fileName} is {@code null}
+	 */
+	public int[] getLineNumbers(String fileName) {
+		if (fileName == null) {
+			throw new NullPointerException("File name cannot be null.");
+		}
+
+		ArrayList<Integer> lines = fileOccurrences.get(fileName);
+		if (lines == null) {
+			return new int[0];
+		}
+
+		int[] result = new int[lines.size()];
+		for (int i = 0; i < lines.size(); i++) {
+			result[i] = lines.get(i);
+		}
+		return result;
+	}
+
+	/**
+	 * Returns how many times this error code has been recorded.
+	 *
+	 * @return the total number of line records across all files
+	 */
+	public int getFrequency() {
+		int count = 0;
+		for (ArrayList<Integer> lines : fileOccurrences.values()) {
+			count = count + lines.size();
+		}
+		return count;
+	}
 
 }

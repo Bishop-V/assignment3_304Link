@@ -271,20 +271,52 @@ public class BSTree implements BSTreeADT, Serializable {
 
 	@Override
 	public Iterator inorderIterator() {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<String> elements=new ArrayList<String>();
+		collectInorder(root,elements);
+		return new TreeIterator(elements);
+		
+	}
+	// add values in left, node,right order.
+	private void collectInorder(BSTreeNode node, ArrayList<String> elements) {
+		if(node==null) {
+			return;
+		}
+		collectInorder(node.getLeft(),elements);
+		elements.add(node.getElement());
+		collectInorder(node.getRight(),elements);
 	}
 
 	@Override
 	public Iterator preorderIterator() {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<String> elements=new ArrayList<String>();
+		collectPreorder(root,elements);
+		return new TreeIterator(elements);
+	}
+	// add values in node,left,right order.
+	private void collectPreorder(BSTreeNode node, ArrayList<String> elements) {
+		if(node==null) {
+			return;
+		}
+		elements.add(node.getElement());
+		collectPreorder(node.getLeft(),elements);
+		collectPreorder(node.getRight(),elements);
 	}
 
 	@Override
 	public Iterator postorderIterator() {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<String> elements=new ArrayList<String>();
+		collectPostorder(root,elements);
+		return new TreeIterator(elements);
+	}
+	
+	// add values in left, right,node order.
+	private void collectPostorder(BSTreeNode node, ArrayList<String> elements) {
+		if(node==null) {
+			return;
+		}
+		collectPostorder(node.getLeft(),elements);
+		collectPostorder(node.getRight(),elements);
+		elements.add(node.getElement());
 	}
 
 }

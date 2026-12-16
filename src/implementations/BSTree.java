@@ -185,6 +185,64 @@ public class BSTree implements BSTreeADT, Serializable {
 
 		return false; // Duplicate
 	}
+	
+	/**
+	 * Method to be able to add a BSTreeNode rather than a String
+	 * @param newNode
+	 * @return
+	 * @throws NullPointerException
+	 */
+	public boolean addNode(BSTreeNode newNode) throws NullPointerException {
+		if (newNode == null) {
+			throw new NullPointerException("Node cannot be null.");
+		}
+
+		// Initialize as tree root if empty.
+		if (root == null) {
+			root = newNode;
+			size++;
+			return true;
+		}
+
+		return addNode(root, newNode);
+	}
+	
+	/**
+	 * Recursive helper function. Takes the node root and a new BSTreeNode entry. Compares the
+	 * given entry at every node to decide whether to continue searching down the
+	 * left or right side. When an empty spot is found, the entry is added there.
+	 *
+	 * @param currentNode the node to start from, cannot be {@code null}.
+	 * @param newNode the BSTreeNode to add.
+	 * @return {@code true} if the node was added. {@code false} if the node is
+	 *         already within the tree.
+	 */
+	private boolean addNode(BSTreeNode currentNode, BSTreeNode newNode) {
+		int compare = newNode.getElement().compareTo(currentNode.getElement());
+
+		if (compare < 0) {
+
+			if (currentNode.getLeft() == null) {
+				currentNode.setLeft(newNode);
+				size++;
+				return true;
+			}
+
+			return addNode(currentNode.getLeft(), newNode);
+
+		} else if (compare > 0) {
+
+			if (currentNode.getRight() == null) {
+				currentNode.setRight(newNode);
+				size++;
+				return true;
+			}
+
+			return addNode(currentNode.getRight(), newNode);
+		}
+
+		return false; // Duplicate
+	}
 
 	@Override
 	public BSTreeNode findMin() {

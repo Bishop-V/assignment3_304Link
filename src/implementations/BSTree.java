@@ -2,9 +2,6 @@ package implementations;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.EmptyStackException;
-import java.util.NoSuchElementException;
-import java.util.Stack;
 import utilities.*;
 
 /**
@@ -35,6 +32,10 @@ public class BSTree implements BSTreeADT, Serializable {
 	private BSTreeNode root;
 	private int size;
 
+	/**
+	 * Constructs an empty binary search tree.
+	 * Initializes the root to null and the tree size to zero.
+	 */
 	public BSTree() {
 		this.root = null;
 		this.size = 0;
@@ -187,10 +188,16 @@ public class BSTree implements BSTreeADT, Serializable {
 	}
 	
 	/**
-	 * Method to be able to add a BSTreeNode rather than a String
-	 * @param newNode
-	 * @return
-	 * @throws NullPointerException
+	 * Inserts an existing BSTreeNode into the binary search tree
+	 * using its element to determine its appropriate position.
+	 * Duplicate elements are not added. A separate method for adding
+	 * a node rather than a string is required to avoid ambiguity
+	 * when adding a null element.
+	 *
+	 * @param newNode the BSTreeNode to insert
+	 * @return true if the node was successfully added; false if a
+	 *         node containing the same element already exists
+	 * @throws NullPointerException if {@code newNode} is null
 	 */
 	public boolean addNode(BSTreeNode newNode) throws NullPointerException {
 		if (newNode == null) {
@@ -208,14 +215,13 @@ public class BSTree implements BSTreeADT, Serializable {
 	}
 	
 	/**
-	 * Recursive helper function. Takes the node root and a new BSTreeNode entry. Compares the
-	 * given entry at every node to decide whether to continue searching down the
-	 * left or right side. When an empty spot is found, the entry is added there.
+	 * Recursively finds the appropriate position for a new node
+	 * while maintaining BST ordering.
 	 *
-	 * @param currentNode the node to start from, cannot be {@code null}.
-	 * @param newNode the BSTreeNode to add.
-	 * @return {@code true} if the node was added. {@code false} if the node is
-	 *         already within the tree.
+	 * @param currentNode the node currently being examined; cannot be null
+	 * @param newNode the node to insert
+	 * @return true if the node was added; false if an element with
+	 *         the same value already exists
 	 */
 	private boolean addNode(BSTreeNode currentNode, BSTreeNode newNode) {
 		int compare = newNode.getElement().compareTo(currentNode.getElement());
@@ -334,7 +340,14 @@ public class BSTree implements BSTreeADT, Serializable {
 		return new TreeIterator(elements);
 		
 	}
-	// add values in left, node,right order.
+
+	/**
+	 * Recursively collects elements in left, root, right order
+	 * and adds them to the provided list.
+	 *
+	 * @param node the root of the subtree to traverse; may be null
+	 * @param elements the list used to store the collected elements
+	 */
 	private void collectInorder(BSTreeNode node, ArrayList<String> elements) {
 		if(node==null) {
 			return;
@@ -350,7 +363,14 @@ public class BSTree implements BSTreeADT, Serializable {
 		collectPreorder(root,elements);
 		return new TreeIterator(elements);
 	}
-	// add values in node,left,right order.
+
+	/**
+	 * Recursively collects elements in root, left, right order
+	 * and adds them to the provided list.
+	 *
+	 * @param node the root of the subtree to traverse; may be null
+	 * @param elements the list used to store the collected elements
+	 */
 	private void collectPreorder(BSTreeNode node, ArrayList<String> elements) {
 		if(node==null) {
 			return;
@@ -367,7 +387,13 @@ public class BSTree implements BSTreeADT, Serializable {
 		return new TreeIterator(elements);
 	}
 	
-	// add values in left, right,node order.
+	/**
+	 * Recursively collects elements in left, right, root order
+	 * and adds them to the provided list.
+	 *
+	 * @param node the root of the subtree to traverse; may be null
+	 * @param elements the list used to store the collected elements
+	 */
 	private void collectPostorder(BSTreeNode node, ArrayList<String> elements) {
 		if(node==null) {
 			return;

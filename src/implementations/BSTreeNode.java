@@ -38,7 +38,7 @@ public class BSTreeNode implements Serializable {
 	/**
 	 * Constructor for a new leaf node. Starts with no children.
 	 * 
-	 * @param element, the {@link String} to hold in this node.
+	 * @param element the {@link String} to hold in this node.
 	 */
 	public BSTreeNode(String element) {
 		this.element = element;
@@ -48,26 +48,56 @@ public class BSTreeNode implements Serializable {
 
 	}
 
+	/**
+	 * Returns the element stored in this node.
+	 *
+	 * @return the String element stored in this node
+	 */
 	public String getElement() {
 		return element;
 	}
 
+	/**
+	 * Updates the element stored in this node.
+	 *
+	 * @param element the new String element to store
+	 */
 	public void setElement(String element) {
 		this.element = element;
 	}
 
+	/**
+	 * Returns the left child of this node.
+	 *
+	 * @return the left child node, or null if no left child exists
+	 */
 	public BSTreeNode getLeft() {
 		return left;
 	}
 
+	/**
+	 * Sets the left child of this node.
+	 *
+	 * @param left the node to assign as the left child
+	 */
 	public void setLeft(BSTreeNode left) {
 		this.left = left;
 	}
 
+	/**
+	 * Returns the right child of this node.
+	 *
+	 * @return the right child node, or null if no right child exists
+	 */
 	public BSTreeNode getRight() {
 		return right;
 	}
 
+	/**
+	 * Sets the right child of this node.
+	 *
+	 * @param right the node to assign as the right child
+	 */
 	public void setRight(BSTreeNode right) {
 		this.right = right;
 	}
@@ -83,7 +113,7 @@ public class BSTreeNode implements Serializable {
 		if (fileName == null) {
 			throw new NullPointerException("File name cannot be null.");
 		}
-		/** This file name has no record yet, so get returns null. */
+		// This file name has no record yet, so get returns null.
 		ArrayList<Integer> lines = fileOccurrences.get(fileName);
 		if (lines == null) { 
 			lines = new ArrayList<Integer>();
